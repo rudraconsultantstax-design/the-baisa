@@ -1,16 +1,39 @@
 name: Deploy to Netlify
+
 on:
+  pull_request:
   push:
     branches: [main]
+
+permissions:
+  contents: read
+
 jobs:
   deploy:
+    name: Build static site and deploy on main
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build:static
+
+      - name: Verify the published pages
+        run: |
+          test -s out/index.html
+          test -s out/all-products/index.html
+          test -s out/admin/index.html
+          grep -Fq 'https://thebaisa.co.in/admin/login' out/admin/index.html
+
       - name: Deploy to Netlify
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: nwtgck/actions-netlify@v3
         with:
-          publish-dir: './'
+          publish-dir: './out'
           production-deploy: true
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
