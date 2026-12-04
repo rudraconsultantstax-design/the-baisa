@@ -1,4 +1,4 @@
-name: Deploy to Netlify
+name: Verify static storefront
 
 on:
   pull_request:
@@ -9,8 +9,8 @@ permissions:
   contents: read
 
 jobs:
-  deploy:
-    name: Build static site and deploy on main
+  verify:
+    name: Build and verify the static storefront
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -28,13 +28,3 @@ jobs:
           test -s out/all-products/index.html
           test -s out/admin/index.html
           grep -Fq 'https://thebaisa.co.in/admin/login' out/admin/index.html
-
-      - name: Deploy to Netlify
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: nwtgck/actions-netlify@v3
-        with:
-          publish-dir: './out'
-          production-deploy: true
-        env:
-          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}

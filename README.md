@@ -18,13 +18,13 @@ Open `http://localhost:3000`.
 ## Build
 
 ```bash
-npm run build         # Node target (Netlify, Vercel, VPS)
+npm run build         # Node target (Vercel or a VPS)
 npm run build:static  # Static export → ./out (Hostinger shared hosting)
 ```
 
 ## Deploy
 
-See [`DEPLOYMENT.md`](./DEPLOYMENT.md) for step-by-step instructions for Netlify and Hostinger (shared / VPS), plus the brand-correctness checklist that must pass **before** DNS or live `public_html` is touched.
+GitHub Actions builds and checks this staging storefront on pushes to `main` and on pull requests. The live storefront at `thebaisa.co.in` deploys to Vercel from [`thebaisa`](https://github.com/rudraconsultantstax-design/thebaisa). See [`DEPLOYMENT.md`](./DEPLOYMENT.md) for optional Hostinger staging instructions.
 
 ## Project layout
 

@@ -1,6 +1,6 @@
 # Deployment Guide — The Baisa
 
-This is a Next.js 16 (App Router) storefront. Every page is statically pre-rendered, so it can deploy as a Node app (Netlify, Vercel, Hostinger Cloud/VPS) **or** as a fully static site (Hostinger shared hosting / any static host).
+This is a Next.js 16 (App Router) storefront. Every page is statically pre-rendered, so it can deploy as a Node app (Vercel or Hostinger Cloud/VPS) **or** as a fully static site (Hostinger shared hosting / any static host).
 
 > ⚠️ **Do not change DNS or live hosting until you have verified the staging build is brand-correct.** This guide covers deploying to a staging URL only.
 
@@ -17,20 +17,11 @@ The Node build should complete with no TypeScript errors. The static build emits
 
 ---
 
-## Option A — Netlify (recommended for fast staging)
+## GitHub verification and the live storefront
 
-1. Push this branch to GitHub.
-2. In Netlify, **Add new site → Import from Git** and pick the repo.
-3. Netlify auto-detects Next.js. The included `netlify.toml` sets:
-   - Build command: `npm run build`
-   - Publish dir: `.next`
-   - Plugin: `@netlify/plugin-nextjs` (installed automatically by Netlify)
-4. Deploy. Netlify will give a `*.netlify.app` URL — verify the brand-correct site loads there.
-5. **Do not** point the production domain to Netlify until verified. Use Netlify branch deploys to share preview URLs.
+GitHub Actions runs the static build and checks the home, catalogue and staff-entry pages. The production storefront at `thebaisa.co.in` is deployed by the separate [`thebaisa` repository](https://github.com/rudraconsultantstax-design/thebaisa) on Vercel.
 
----
-
-## Option B — Hostinger Premium / Business Shared Hosting (static export)
+## Option A — Hostinger Premium / Business Shared Hosting (static export)
 
 Hostinger shared plans run PHP/Apache and **cannot run Node servers**. Use the static export.
 
@@ -54,7 +45,7 @@ Hostinger shared plans run PHP/Apache and **cannot run Node servers**. Use the s
 
 ---
 
-## Option C — Hostinger Cloud / VPS (Node)
+## Option B — Hostinger Cloud / VPS (Node)
 
 If you have a Cloud or VPS plan with Node:
 

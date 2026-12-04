@@ -1,6 +1,3 @@
 [build]
-  command = "npm run build"
-  publish = ".next"
-
-[[plugins]]
-  package = "@netlify/plugin-nextjs"
+  # This repository runs static checks in GitHub Actions. The live storefront deploys from thebaisa on Vercel.
+  ignore = "exit 0"
